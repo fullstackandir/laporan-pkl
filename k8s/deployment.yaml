@@ -24,3 +24,4 @@ spec:
         image: 192.168.196.69:5050/root/php-app:latest
         ports:
           - containerPort: 9000
+
