@@ -17,7 +17,7 @@ build:
     - docker push $NGINX_IMAGE
     - docker push $PHP_IMAGE
   tags:
-    - k8s
+    - pkl
 
 deploy:
   stage: deploy
@@ -28,4 +28,4 @@ deploy:
     - kubectl apply -f k8s/deployment.yaml --validate=false
     - kubectl apply -f k8s/service.yaml --validate=false
   tags:
-    - k8s
+    - pkl
