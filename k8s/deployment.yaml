@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: php-nginx-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: php-nginx
+  template:
+    metadata:
+      labels:
+        app: php-nginx
+    spec:
+      imagePullSecrets:
+      - name: gitlab-regcred
+      containers:
+      - name: nginx
+        image: 192.168.196.69:5050/root/nginx-app:latest
+        ports:
+          - containerPort: 80
+
+      - name: php
+        image: 192.168.196.69:5050/root/php-app:latest
+        ports:
+          - containerPort: 9000

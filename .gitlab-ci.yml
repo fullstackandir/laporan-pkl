@@ -1,0 +1,31 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  NGINX_IMAGE: 192.168.196.69:5050/root/nginx-app:$CI_COMMIT_SHORT_SHA
+  PHP_IMAGE: 192.168.196.69:5050/root/php-app:$CI_COMMIT_SHORT_SHA
+
+build:
+  stage: build
+  script:
+    - docker login 192.168.196.69:5050 -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+
+    - docker build -t $NGINX_IMAGE -f docker/Dockerfile.nginx .
+    - docker build -t $PHP_IMAGE -f docker/Dockerfile.php .
+
+    - docker push $NGINX_IMAGE
+    - docker push $PHP_IMAGE
+  tags:
+    - k8s
+
+deploy:
+  stage: deploy
+  script:
+    - sed -i "s|image:.*nginx-app.*|image: $NGINX_IMAGE|g" k8s/deployment.yaml
+    - sed -i "s|image:.*php-app.*|image: $PHP_IMAGE|g" k8s/deployment.yaml
+
+    - kubectl apply -f k8s/deployment.yaml --validate=false
+    - kubectl apply -f k8s/service.yaml --validate=false
+  tags:
+    - k8s
