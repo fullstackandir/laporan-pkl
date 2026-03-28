@@ -22,8 +22,8 @@ build:
 deploy:
   stage: deploy
   script:
-    - sed -i "s|image:.*nginx-app.*|image: $NGINX_IMAGE|g" k8s/deployment.yaml
-    - sed -i "s|image:.*php-app.*|image: $PHP_IMAGE|g" k8s/deployment.yaml
+    - 'sed -i "s|image:.*nginx-app.*|image: $NGINX_IMAGE|g" k8s/deployment.yaml'
+    - 'sed -i "s|image:.*php-app.*|image: $PHP_IMAGE|g" k8s/deployment.yaml'
 
     - kubectl apply -f k8s/deployment.yaml --validate=false
     - kubectl apply -f k8s/service.yaml --validate=false
